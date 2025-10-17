@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Control Dashboard</title>
+  <link rel="stylesheet" href="manager_dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <h2>Manager Panel</h2>
+      <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+      <ul class="menu">
+        <li><button onclick="showSection('overview')">📊 Overview</button></li>
+        <li><button onclick="showSection('students')">🎓 Manage Students</button></li>
+        <li><button onclick="showSection('teachers')">👨‍🏫 Manage Teachers</button></li>
+        <li><button onclick="showSection('materials')">📚 Shared Materials</button></li>
+        <li><button onclick="showSection('activities')">📅 Student Activities</button></li>
+        <li><button onclick="showSection('reports')">📈 Reports</button></li>
+        <li><button onclick="showSection('settings')">⚙️ Settings</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- Overview -->
+      <section id="overview" class="card">
+        <h2>📊 Manager Overview</h2>
+        <p class="overview-text">
+          Welcome to <strong>EduMaster Management Portal</strong>.<br>
+          I lead through data, transparency, and efficiency. My management ensures academic progress
+          through student accountability, smart analytics, and structured growth.
+        </p>
+        <div class="stats">
+          <div class="stat"><h3>Students</h3><p id="studentCount">120</p></div>
+          <div class="stat"><h3>Teachers</h3><p id="teacherCount">15</p></div>
+          <div class="stat"><h3>Unpaid</h3><p>8</p></div>
+          <div class="stat"><h3>Active Classes</h3><p>12</p></div>
+        </div>
+      </section>
+
+      <!-- Manage Students -->
+      <section id="students" class="card hidden">
+        <h2>🎓 Manage Students</h2>
+        <div class="actions">
+          <button onclick="openModal('addStudentModal')">➕ Add Student</button>
+        </div>
+        <table id="studentTable">
+          <thead>
+            <tr><th>Name</th><th>ID</th><th>Attendance</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Riya Sharma</td><td>STU1023</td><td>92%</td><td>Paid</td><td><button onclick="removeRow(this)">🗑️</button></td></tr>
+            <tr><td>Aditya Singh</td><td>STU1042</td><td>65%</td><td>Unpaid</td><td><button onclick="removeRow(this)">🗑️</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Manage Teachers -->
+      <section id="teachers" class="card hidden">
+        <h2>👨‍🏫 Manage Teachers</h2>
+        <button onclick="openModal('addTeacherModal')">➕ Add Teacher</button>
+        <ul id="teacherList">
+          <li>Rahul Mehta - Physics <button onclick="removeListItem(this)">🗑️</button></li>
+          <li>Priya Kapoor - Chemistry <button onclick="removeListItem(this)">🗑️</button></li>
+        </ul>
+      </section>
+
+      <!-- Shared Materials -->
+      <section id="materials" class="card hidden">
+        <h2>📚 Shared Materials</h2>
+        <button onclick="openModal('addMaterialModal')">📤 Upload Material</button>
+        <ul id="materialList">
+          <li>Chapter 1 Notes.pdf <button onclick="removeListItem(this)">🗑️</button></li>
+        </ul>
+      </section>
+
+      <!-- Student Activities -->
+      <section id="activities" class="card hidden">
+        <h2>📅 Student Activities</h2>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Attendance</th><th>Yearly Presence</th><th>Progress %</th><th>Test Marks</th><th>Exercise</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Riya Sharma</td><td>92%</td><td>180/200</td><td>89%</td><td>85/100</td><td>✅ Completed</td></tr>
+            <tr><td>Aditya Singh</td><td>65%</td><td>130/200</td><td>68%</td><td>60/100</td><td>❌ Pending</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Reports -->
+      <section id="reports" class="card hidden">
+        <h2>📈 Reports & Analytics</h2>
+        <div class="chart-container">
+          <canvas id="attendanceChart"></canvas>
+          <canvas id="paymentChart"></canvas>
+          <canvas id="growthChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="card hidden">
+        <h2>⚙️ Settings</h2>
+        <label>Theme Color:</label>
+        <input type="color" value="#7209b7" onchange="changeTheme(this.value)" />
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="addStudentModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Add Student</h3>
+      <input type="text" id="studentName" placeholder="Name" />
+      <input type="text" id="studentID" placeholder="ID" />
+      <button onclick="addStudent()">Add</button>
+      <button onclick="closeModal('addStudentModal')">Close</button>
+    </div>
+  </div>
+
+  <div id="addTeacherModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Add Teacher</h3>
+      <input type="text" id="teacherName" placeholder="Name" />
+      <input type="text" id="teacherSubject" placeholder="Subject" />
+      <button onclick="addTeacher()">Add</button>
+      <button onclick="closeModal('addTeacherModal')">Close</button>
+    </div>
+  </div>
+
+  <div id="addMaterialModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Add Material</h3>
+      <input type="text" id="materialName" placeholder="Material Title" />
+      <button onclick="addMaterial()">Add</button>
+      <button onclick="closeModal('addMaterialModal')">Close</button>
+    </div>
+  </div>
+
+  <script src="manager_dashboard.js"></script>
+</body>
+</html>

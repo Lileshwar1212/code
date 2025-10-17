@@ -1,0 +1,104 @@
+/* Base styling */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 15px;
+  text-align: center;
+  color: #fff;
+  transition: background 0.6s ease-in-out;
+}
+
+/* THEME COLORS */
+.student-theme {
+  background: linear-gradient(135deg, #4bb761, #182848);
+}
+
+.teacher-theme {
+  background: linear-gradient(135deg, #e4ad5a, #e65100);
+}
+
+/* Section Buttons */
+#n button, #d button {
+  background: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 30px;
+  margin: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#n button:hover, #d button:hover {
+  transform: scale(1.1);
+  background: #333;
+  color: #fff;
+}
+
+/* Form */
+.form {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 30px;
+  width: 350px;
+  max-width: 95%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  margin-top: 20px;
+  animation: slideUp 1s ease;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+input:focus {
+  border: 2px solid #652cbf;
+  background: #426dae57;
+}
+
+/* THEME-BASED LOGIN BUTTON */
+.student-theme #bt {
+  background: #4bb761;
+}
+
+.student-theme #bt:hover {
+  background: #409435;
+}
+
+.teacher-theme #bt {
+  background: #ff9800;
+}
+
+.teacher-theme #bt:hover {
+  background: #e67e22;
+}
+
+/* Default Login button styling */
+#bt {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#bt:hover {
+  transform: translateY(-3px);
+}

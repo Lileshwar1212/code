@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="teacher_dashboard.css" />
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Teacher Panel</h2>
+      <ul class="menu">
+        <li><button onclick="showSection('classes')">📚 Manage Classes</button></li>
+        <li><button onclick="showSection('assignments')">📝 Assignments</button></li>
+        <li><button onclick="showSection('attendance')">📊 Attendance</button></li>
+        <li><button onclick="showSection('students')">👩‍🎓 Students</button></li>
+        <li><button onclick="showSection('reports')">📈 Reports</button></li>
+        <li><button onclick="showSection('settings')">⚙️ Settings</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Manage Classes -->
+      <section id="classes" class="card">
+        <h2>📚 Manage Classes</h2>
+        <div class="list">
+          <div class="item"><span>Class 10 - Physics</span><button>Edit</button></div>
+          <div class="item"><span>Class 9 - Mathematics</span><button>Edit</button></div>
+          <div class="item"><span>Class 8 - Chemistry</span><button>Edit</button></div>
+        </div>
+        <button class="add-btn">➕ Add New Class</button>
+      </section>
+
+      <!-- Assignments -->
+      <section id="assignments" class="card hidden">
+        <h2>📝 Assignments</h2>
+        <div class="list">
+          <div class="item"><span>Algebra Homework</span><button>View</button></div>
+          <div class="item"><span>Newton’s Laws Worksheet</span><button>View</button></div>
+        </div>
+        <button class="add-btn">➕ Create Assignment</button>
+      </section>
+
+      <!-- Attendance -->
+      <section id="attendance" class="card hidden">
+        <h2>📊 Attendance Tracker</h2>
+        <table>
+          <thead><tr><th>Student</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Amit</td><td><select><option>Present</option><option>Absent</option></select></td></tr>
+            <tr><td>Priya</td><td><select><option>Present</option><option>Absent</option></select></td></tr>
+          </tbody>
+        </table>
+        <button class="save-btn">💾 Save Attendance</button>
+      </section>
+
+      <!-- Students -->
+      <section id="students" class="card hidden">
+        <h2>👩‍🎓 Student List</h2>
+        <div class="list">
+          <div class="item"><span>Rohit Sharma</span><button>View Profile</button></div>
+          <div class="item"><span>Neha Verma</span><button>View Profile</button></div>
+          <div class="item"><span>Arjun Patel</span><button>View Profile</button></div>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section id="reports" class="card hidden">
+        <h2>📈 Performance Reports</h2>
+        <p>Generate insights about class performance and attendance.</p>
+        <button>📊 Generate Report</button>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="card hidden">
+        <h2>⚙️ Settings</h2>
+        <label>Theme Color:</label>
+        <input type="color" value="#4e54c8" />
+        <button>Save Preferences</button>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.card').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

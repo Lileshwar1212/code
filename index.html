@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veduu Coaching</title>
+  <link rel="stylesheet" href="index.css"> 
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Veduu Coaching</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Teachers</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="login.html" class="btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="fade-in">Unlock Your Potential</h1>
+      <p class="fade-in-delay">Interactive coaching classes for school and competitive exams.</p>
+      <a href="courses.html" class="btn">Get Started</a>
+    </div>
+    <div class="hero-animation"></div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="card slide-up">
+      <h2>Live Classes</h2>
+      <p>Engage with expert teachers in real time with interactive sessions.</p>
+    </div>
+    <div class="card slide-up delay1">
+      <h2>Practice Tests</h2>
+      <p>Boost confidence with topic-wise quizzes and performance analysis.</p>
+    </div>
+    <div class="card slide-up delay2">
+      <h2>Study Materials</h2>
+      <p>Get notes, PDFs, and recorded lectures anytime, anywhere.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Veduu Coaching. All rights reserved.</p>
+  </footer>
+
+    <script>
+    // Toggle sections
+    function showSection(id) {
+      document.querySelectorAll('.card').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    // Countdown for live class
+    function startCountdown() {
+      const eventTime = new Date().getTime() + 3600 * 1000; // 1 hr from now
+      const countdownEl = document.getElementById("countdown");
+      setInterval(() => {
+        let now = new Date().getTime();
+        let diff = eventTime - now;
+        if (diff <= 0) {
+          countdownEl.textContent = "Live Now!";
+          return;
+        }
+        let h = Math.floor(diff / (1000*60*60));
+        let m = Math.floor((diff % (1000*60*60)) / (1000*60));
+        let s = Math.floor((diff % (1000*60)) / 1000);
+        countdownEl.textContent = `${h}h ${m}m ${s}s`;
+      }, 1000);
+    }
+    startCountdown();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduFantasy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>EduFantasy</h1>
+        <ul>
+            <li><a href="/">Home</a></li>
+            {% if session.get('user') %}
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/quiz">Quiz</a></li>
+            {% else %}
+                <li><a href="/login">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

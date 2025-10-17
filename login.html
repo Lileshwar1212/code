@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coaching App Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="student-theme"> <!-- default student theme -->
+
+  <section id="n">
+    <button id="studentBtn">Student</button>
+  </section>
+  <section id="d">
+    <button id="teacherBtn">Teacher</button>
+  </section>
+
+  <h2>Login Section</h2>
+  <section class="form">
+    <header>User Name</header>
+    <input type="text" id="name">
+    <br>
+    <header>Password</header>
+    <input type="password" id="password">
+    <br>
+    <a href="#">Forgot password?</a>
+    <br>
+    <button id="bt"><a href="dashboard.html">login</a></button>
+    <br>
+    <header id="signup">Not a member? <br> <a href="#">Signup now</a></header>
+  </section>
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+  const studentBtn = document.getElementById("studentBtn");
+  const teacherBtn = document.getElementById("teacherBtn");
+  const body = document.body;
+
+  studentBtn.addEventListener("click", () => {
+    body.classList.remove("teacher-theme");
+    body.classList.add("student-theme");
+  });
+
+  teacherBtn.addEventListener("click", () => {
+    body.classList.remove("student-theme");
+    body.classList.add("teacher-theme");
+  });
+});
+
+  </script>
+</body>
+</html>

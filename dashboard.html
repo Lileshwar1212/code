@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="dash.css">
+</head>
+<body>
+  <div class="dashboard">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Student Panel</h2>
+      <ul class="menu">
+        <li><button onclick="showSection('recorded')">📚 Recorded Lectures</button></li>
+        <li><button onclick="showSection('live')">🎥 Live Classes</button></li>
+        <li><button onclick="showSection('doubts')">❓ Doubt Session</button></li>
+        <li><button onclick="showSection('tutor')">👨‍🏫 Tutor Connect</button></li>
+        <li><button onclick="showSection('practice')">📝 Practice</button></li>
+        <li><button onclick="showSection('quiz')">🎯 Quizzes</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      
+      <!-- Recorded Lectures -->
+      <section id="recorded" class="card">
+        <h2>📚 Quick PYQ </h2>
+        <div class="lecture-list">
+          <div class="item"><span>Chapter 1: Basics</span><button> Start </button></div>
+          <div class="item"><span>Chapter 2: Algebra</span><button> Start </button></div>
+          <div class="item"><span>Chapter 3: Geometry</span><button> Start </button></div>
+          <div class="item"><span>Chapter 4: Trigonometry</span><button> Start </button></div>
+        </div>
+      </section>
+
+      <!-- Live Classes -->
+      <section id="live" class="card hidden">
+        <h2>🎥 Live Classes</h2>
+        <div class="live-list">
+          <div class="item">
+            <span>Next Live: Physics</span>
+            <span id="countdown">Loading...</span>
+          </div>
+          <div class="item">
+            <span>Next Live: Chemistry</span>
+            <span>Tomorrow 6:00 PM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doubts -->
+      <section id="doubts" class="card hidden">
+        <h2>❓ Ask Doubts</h2>
+        <textarea placeholder="Type your doubt here..."></textarea>
+        <button>Submit Doubt</button>
+      </section>
+
+      <!-- Tutor Connect -->
+      <section id="tutor" class="card hidden">
+        <h2>👨‍🏫 Connect with Tutor</h2>
+        <p>Schedule 1-on-1 sessions with your tutor.</p>
+        <button>Book Session</button>
+      </section>
+
+      <!-- Practice -->
+      <section id="practice" class="card hidden">
+        <h2>📝 Practice Questions</h2>
+        <ul class="practice-list">
+          <li><button>Math Practice</button></li>
+          <li><button>Science Practice</button></li>
+          <li><button>Coding Practice</button></li>
+        </ul>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quiz" class="card hidden">
+        <h2>🎯 Quiz Section</h2>
+        <div class="quiz-list">
+          <div class="item"><span>Chapter 1 Quiz</span><button>Start</button></div>
+          <div class="item"><span>Chapter 2 Quiz</span><button>Start</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Recorded Lectures -->
+<section id="recorded" class="card">
+  <h2>📚 Recorded Lectures</h2>
+
+  <div class="subject">
+    <h3>Mathematics</h3>
+    <div class="progress"><div class="bar" style="width: 40%"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Algebra Basics</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 2: Trigonometry</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 3: Calculus Intro</span><button>Watch</button></div>
+    </div>
+  </div>
+
+  <div class="subject">
+    <h3>Physics</h3>
+    <div class="progress"><div class="bar" style="width: 60%"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Motion</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 2: Force & Laws</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 3: Work & Energy</span><button>Watch</button></div>
+    </div>
+  </div>
+
+  <div class="subject">
+    <h3>Chemistry</h3>
+    <div class="progress"><div class="bar" style="width: 20%"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Atomic Structure</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 2: Periodic Table</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 3: Chemical Bonding</span><button>Watch</button></div>
+    </div>
+  </div>
+
+  <div class="subject">
+    <h3>Coding</h3>
+    <div class="progress"><div class="bar" style="width: 10%"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Python Basics</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 2: Data Structures</span><button>Watch</button></div>
+      <div class="item"><span>Chapter 3: Algorithms</span><button>Watch</button></div>
+    </div>
+  </div>
+</section>
+<!-- Recorded Lectures -->
+<section id="recorded" class="card">
+  <h2>📚 Chapter Exercise </h2>
+
+  <div class="subject" data-subject="math">
+    <h3>Mathematics</h3>
+    <div class="progress"><div class="bar"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Algebra Basics</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 2: Trigonometry</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 3: Calculus Intro</span><button onclick="markWatched(this)">Watch</button></div>
+    </div>
+  </div>
+
+  <div class="subject" data-subject="physics">
+    <h3>Physics</h3>
+    <div class="progress"><div class="bar"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Motion</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 2: Force & Laws</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 3: Work & Energy</span><button onclick="markWatched(this)">Watch</button></div>
+    </div>
+  </div>
+
+  <div class="subject" data-subject="chemistry">
+    <h3>Chemistry</h3>
+    <div class="progress"><div class="bar"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Atomic Structure</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 2: Periodic Table</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 3: Chemical Bonding</span><button onclick="markWatched(this)">Watch</button></div>
+    </div>
+  </div>
+
+  <div class="subject" data-subject="coding">
+    <h3>Coding</h3>
+    <div class="progress"><div class="bar"></div></div>
+    <div class="lecture-list">
+      <div class="item"><span>Chapter 1: Python Basics</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 2: Data Structures</span><button onclick="markWatched(this)">Watch</button></div>
+      <div class="item"><span>Chapter 3: Algorithms</span><button onclick="markWatched(this)">Watch</button></div>
+    </div>
+  </div>
+</section>
+
+
+  <script>
+    // Toggle sections
+    function showSection(id) {
+      document.querySelectorAll('.card').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    // Countdown for live class
+    function startCountdown() {
+      const eventTime = new Date().getTime() + 3600 * 1000; // 1 hr from now
+      const countdownEl = document.getElementById("countdown");
+      setInterval(() => {
+        let now = new Date().getTime();
+        let diff = eventTime - now;
+        if (diff <= 0) {
+          countdownEl.textContent = "Live Now!";
+          return;
+        }
+        let h = Math.floor(diff / (1000*60*60));
+        let m = Math.floor((diff % (1000*60*60)) / (1000*60));
+        let s = Math.floor((diff % (1000*60)) / 1000);
+        countdownEl.textContent = `${h}h ${m}m ${s}s`;
+      }, 1000);
+    }
+    startCountdown();
+  </script>
+</body>
+</html>
